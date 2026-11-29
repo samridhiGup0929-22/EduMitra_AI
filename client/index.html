@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sign in or create an account to learn with EduMitra, your AI-powered learning companion."
+    />
+    <title>Welcome to EduMitra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="welcome-panel" aria-label="About EduMitra">
+        <a class="brand brand-light" href="#" aria-label="EduMitra home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 8.5c4.4-1.6 8-.8 11 2.2v15c-3-3-6.6-3.8-11-2.2v-15Z" />
+              <path d="M27 8.5c-4.4-1.6-8-.8-11 2.2v15c3-3 6.6-3.8 11-2.2v-15Z" />
+              <path d="M16 10.7v15" />
+            </svg>
+          </span>
+          <span>Edu<span class="brand-accent">Mitra</span></span>
+        </a>
+
+        <div class="welcome-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR AI LEARNING COMPANION</span>
+          <h1>Big ideas.<br />Made <span>understandable.</span></h1>
+          <p>Learn at your own pace, in your own language, with a tutor that’s always by your side.</p>
+
+          <div class="learning-card" aria-hidden="true">
+            <div class="card-topline">
+              <span class="mini-avatar">E</span>
+              <span>Today’s learning</span>
+              <span class="card-menu">•••</span>
+            </div>
+            <div class="lesson-label">A little progress adds up</div>
+            <div class="progress-row">
+              <div class="progress-track"><span></span></div>
+              <span class="progress-value">72%</span>
+            </div>
+            <div class="streak-row">
+              <span class="streak-icon">✦</span>
+              <span>You're building a great habit</span>
+              <span class="streak-arrow">↗</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <span class="sparkle" aria-hidden="true">✳</span>
+          <span>Curiosity looks good on you.</span>
+        </div>
+        <span class="decor decor-one" aria-hidden="true"></span>
+        <span class="decor decor-two" aria-hidden="true"></span>
+      </section>
+
+      <section class="form-panel" aria-label="Account access">
+        <div class="form-topbar">
+          <a class="brand brand-dark" href="#" aria-label="EduMitra home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 8.5c4.4-1.6 8-.8 11 2.2v15c-3-3-6.6-3.8-11-2.2v-15Z" />
+                <path d="M27 8.5c-4.4-1.6-8-.8-11 2.2v15c3-3 6.6-3.8 11-2.2v-15Z" />
+                <path d="M16 10.7v15" />
+              </svg>
+            </span>
+            <span>Edu<span class="brand-accent">Mitra</span></span>
+          </a>
+          <div class="topbar-actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M16.4 12.2A7 7 0 0 1 7.8 3.6a7 7 0 1 0 8.6 8.6Z" />
+              </svg>
+              <span id="theme-label">Dark mode</span>
+            </button>
+            <label class="language-picker">
+              <span class="globe-icon" aria-hidden="true">◎</span>
+              <span class="visually-hidden" data-i18n="languageLabel">Language</span>
+              <select id="language-select" aria-label="Language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-content">
+          <div class="form-heading">
+            <div class="welcome-back" id="form-eyebrow">WELCOME TO YOUR LEARNING SPACE</div>
+            <h2 id="form-title">Welcome back</h2>
+            <p id="form-subtitle">Pick up where your curiosity left off.</p>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Account access">
+            <button class="mode-button is-active" id="login-tab" type="button" role="tab" aria-selected="true">Log in</button>
+            <button class="mode-button" id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <form id="auth-form" novalidate>
+            <div class="field-group is-hidden" id="name-field">
+              <label for="name" id="name-label">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="How should we call you?" />
+            </div>
+
+            <div class="field-group" id="email-field">
+              <label for="email" id="email-label">Email address</label>
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4" width="15" height="12" rx="2.5" /><path d="m3.5 5.5 6.5 5 6.5-5" /></svg>
+                </span>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="field-group" id="password-field">
+              <div class="label-row">
+                <label for="password" id="password-label">Password</label>
+                <button class="text-button forgot-link" id="forgot-button" type="button">Forgot password?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="2" /><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M10 12v2" /></svg>
+                </span>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="8" />
+                <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" title="Show password">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10s2.8-5 8-5 8 5 8 5-2.8 5-8 5-8-5-8-5Z" /><circle cx="10" cy="10" r="2.2" /></svg>
+                </button>
+              </div>
+              <span class="field-hint is-hidden" id="password-hint">Use at least 8 characters.</span>
+            </div>
+
+            <div class="field-group is-hidden" id="confirm-field">
+              <label for="confirm-password" id="confirm-label">Confirm password</label>
+              <div class="input-wrap">
+                <span class="field-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none"><rect x="3.5" y="8.5" width="13" height="9" rx="2" /><path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5M7.5 12.5l1.7 1.7 3.3-3.4" /></svg>
+                </span>
+                <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your password" />
+              </div>
+            </div>
+
+            <div class="field-group is-hidden" id="terms-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="terms" />
+                <span class="custom-checkbox" aria-hidden="true"></span>
+                <span id="terms-copy">I agree to the <a href="#" class="inline-link">Terms of Service</a> and <a href="#" class="inline-link">Privacy Policy</a>.</span>
+              </label>
+            </div>
+
+            <button class="submit-button" id="submit-button" type="submit">
+              <span id="submit-label">Log in</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="text-button back-login is-hidden" id="back-login" type="button">Back to log in</button>
+            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            <p class="demo-note" id="demo-note">This preview is a frontend demo; account sign-in is not connected yet.</p>
+          </form>
+
+          <div class="form-bottom">
+            <span class="secure-mark" aria-hidden="true">◇</span>
+            <span id="secure-copy">Your learning journey is yours. Always.</span>
+          </div>
+        </div>
+        <footer class="copyright">© 2025 EduMitra <span>·</span> Made for curious minds</footer>
+      </section>
+    </main>
+  </body>
+</html>
