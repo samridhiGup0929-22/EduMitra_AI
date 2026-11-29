@@ -1,3 +1,13 @@
+import {
+  clearAuthSession,
+  formatAuthError,
+  getCurrentStudent,
+  getStoredToken,
+  loginStudent,
+  registerStudent,
+  storeAuthSession
+} from "./auth-api.js";
+
 const translations = {
   en: {
     language: "Language", eyebrow: "WELCOME TO YOUR LEARNING SPACE", title: "Welcome back",
@@ -6,11 +16,9 @@ const translations = {
     password: "Password", forgot: "Forgot password?", passwordPlaceholder: "Enter your password",
     confirm: "Confirm password", confirmPlaceholder: "Re-enter your password", passwordHint: "Use at least 8 characters.",
     terms: 'I agree to the <a href="#" class="inline-link">Terms of Service</a> and <a href="#" class="inline-link">Privacy Policy</a>.',
-    resetTitle: "Reset password", resetSubtitle: "We'll send you a link to get back into your account.",
-    sendReset: "Send reset link", resetSent: "If an account exists for this email, you'll receive a reset link shortly.",
-    demo: "This preview is a frontend demo; account sign-in is not connected yet.",
-    secure: "Your learning journey is yours. Always.", loginNotice: "Login is ready to connect to an authentication service.",
-    signupNotice: "Registration is ready to connect to an authentication service.", passwordsMismatch: "Your passwords do not match.",
+    resetTitle: "Reset password", resetSubtitle: "Password reset is not available yet.",
+    sendReset: "Send reset link",
+    secure: "Your learning journey is yours. Always.", passwordsMismatch: "Your passwords do not match.",
     termsRequired: "Please agree to the terms to create an account.", showPassword: "Show password",
     hidePassword: "Hide password", backLogin: "Back to log in", darkMode: "Dark mode", lightMode: "Light mode",
     copyright: "Made for curious minds"
@@ -65,9 +73,58 @@ const translations = {
   }
 };
 
+const authMessages = {
+  en: {
+    demo: "Sign in or create your student account to continue.",
+    signingIn: "Signing in…",
+    creatingAccount: "Creating account…",
+    loginSuccess: "You’re signed in.",
+    signupSuccess: "Your account is ready.",
+    resetUnavailable: "Password reset is not available yet.",
+    logout: "Log out",
+    sessionExpired: "Your session has expired. Please log in again.",
+    logoutSuccess: "You have been logged out."
+  },
+  hi: {
+    demo: "आगे बढ़ने के लिए लॉग इन करें या अपना छात्र खाता बनाएं।",
+    signingIn: "लॉग इन हो रहा है…",
+    creatingAccount: "खाता बनाया जा रहा है…",
+    loginSuccess: "आप लॉग इन हैं।",
+    signupSuccess: "आपका खाता तैयार है।",
+    resetUnavailable: "पासवर्ड रीसेट अभी उपलब्ध नहीं है।",
+    logout: "लॉग आउट",
+    sessionExpired: "आपका सत्र समाप्त हो गया है। कृपया फिर से लॉग इन करें।",
+    logoutSuccess: "आप लॉग आउट हो गए हैं।"
+  },
+  es: {
+    demo: "Inicia sesión o crea tu cuenta de estudiante para continuar.",
+    signingIn: "Iniciando sesión…",
+    creatingAccount: "Creando cuenta…",
+    loginSuccess: "Has iniciado sesión.",
+    signupSuccess: "Tu cuenta está lista.",
+    resetUnavailable: "El restablecimiento de contraseña aún no está disponible.",
+    logout: "Cerrar sesión",
+    sessionExpired: "Tu sesión ha caducado. Inicia sesión de nuevo.",
+    logoutSuccess: "Has cerrado sesión."
+  },
+  fr: {
+    demo: "Connecte-toi ou crée ton compte étudiant pour continuer.",
+    signingIn: "Connexion…",
+    creatingAccount: "Création du compte…",
+    loginSuccess: "Tu es connecté·e.",
+    signupSuccess: "Ton compte est prêt.",
+    resetUnavailable: "La réinitialisation du mot de passe n'est pas encore disponible.",
+    logout: "Se déconnecter",
+    sessionExpired: "Ta session a expiré. Reconnecte-toi.",
+    logoutSuccess: "Tu es déconnecté·e."
+  }
+};
+
 const elements = {
   language: document.querySelector("#language-select"),
   form: document.querySelector("#auth-form"),
+  submitButton: document.querySelector("#submit-button"),
+  spinner: document.querySelector("#submit-spinner"),
   title: document.querySelector("#form-title"),
   subtitle: document.querySelector("#form-subtitle"),
   eyebrow: document.querySelector("#form-eyebrow"),
@@ -90,6 +147,7 @@ const elements = {
   termsCopy: document.querySelector("#terms-copy"),
   submit: document.querySelector("#submit-label"),
   message: document.querySelector("#form-message"),
+  logout: document.querySelector("#logout-button"),
   backLogin: document.querySelector("#back-login"),
   demo: document.querySelector("#demo-note"),
   secure: document.querySelector("#secure-copy"),
@@ -105,6 +163,23 @@ function clearMessage() {
   elements.message.classList.remove("is-error");
 }
 
+function setMessage(message, isError = false) {
+  elements.message.textContent = message;
+  elements.message.classList.toggle("is-error", isError);
+}
+
+function setLoading(isLoading) {
+  const copy = authMessages[language];
+  elements.submitButton.disabled = isLoading;
+  elements.loginTab.disabled = isLoading;
+  elements.signupTab.disabled = isLoading;
+  elements.spinner.classList.toggle("is-hidden", !isLoading);
+  elements.submitButton.querySelector(".button-arrow").classList.toggle("is-hidden", isLoading);
+  elements.submit.textContent = isLoading
+    ? mode === "signup" ? copy.creatingAccount : copy.signingIn
+    : mode === "signup" ? translations[language].signup : mode === "reset" ? translations[language].sendReset : translations[language].login;
+}
+
 function render() {
   const copy = translations[language];
   const isSignup = mode === "signup";
@@ -113,7 +188,9 @@ function render() {
 
   elements.eyebrow.textContent = copy.eyebrow;
   elements.title.textContent = isReset ? copy.resetTitle : isSignup ? copy.signup : copy.title;
-  elements.subtitle.textContent = isReset ? copy.resetSubtitle : isSignup ? copy.signup : copy.subtitle;
+  elements.subtitle.textContent = isReset
+    ? authMessages[language].resetUnavailable
+    : isSignup ? copy.signup : copy.subtitle;
   elements.loginTab.textContent = copy.login;
   elements.signupTab.textContent = copy.signup;
   elements.forgot.textContent = copy.forgot;
@@ -146,7 +223,8 @@ function render() {
   elements.confirmPassword.placeholder = copy.confirmPlaceholder;
   elements.termsCopy.innerHTML = copy.terms;
   elements.submit.textContent = isReset ? copy.sendReset : isSignup ? copy.signup : copy.login;
-  elements.demo.textContent = copy.demo;
+  elements.demo.textContent = authMessages[language].demo;
+  elements.logout.textContent = authMessages[language].logout;
   elements.secure.textContent = copy.secure;
   elements.copyright.innerHTML = `© ${new Date().getFullYear()} EduMitra <span>·</span> ${copy.copyright}`;
   document.querySelector(".language-picker select").setAttribute("aria-label", copy.language);
@@ -162,6 +240,12 @@ function render() {
   elements.email.type = "email";
   clearMessage();
 }
+
+window.eduMitraAuthUi = {
+  setLoading,
+  setMessage,
+  getMessage: (key) => authMessages[language][key]
+};
 
 function changeMode(nextMode) {
   mode = nextMode;
@@ -197,26 +281,65 @@ elements.form.addEventListener("submit", (event) => {
 
   if (!elements.form.reportValidity()) return;
 
-  const copy = translations[language];
   if (mode === "reset") {
-    elements.message.textContent = copy.resetSent;
-  } else if (mode === "signup") {
+    setMessage(authMessages[language].resetUnavailable, true);
+    return;
+  }
+
+  const isSignup = mode === "signup";
+  if (isSignup) {
     if (elements.password.value !== elements.confirmPassword.value) {
-      elements.message.textContent = copy.passwordsMismatch;
-      elements.message.classList.add("is-error");
+      setMessage(translations[language].passwordsMismatch, true);
       elements.confirmPassword.focus();
       return;
     }
     if (!elements.terms.checked) {
-      elements.message.textContent = copy.termsRequired;
-      elements.message.classList.add("is-error");
+      setMessage(translations[language].termsRequired, true);
       elements.terms.focus();
       return;
     }
-    elements.message.textContent = copy.signupNotice;
-  } else {
-    elements.message.textContent = copy.loginNotice;
   }
+
+  const credentials = {
+    email: elements.email.value.trim(),
+    password: elements.password.value
+  };
+  if (isSignup) credentials.name = elements.name.value.trim();
+
+  setLoading(true);
+  (isSignup ? registerStudent(credentials) : loginStudent(credentials))
+    .then((session) => {
+      storeAuthSession(session);
+      elements.logout.classList.remove("is-hidden");
+      setMessage(isSignup ? authMessages[language].signupSuccess : authMessages[language].loginSuccess);
+    })
+    .catch((error) => setMessage(formatAuthError(error), true))
+    .finally(() => setLoading(false));
+});
+
+elements.logout.addEventListener("click", () => {
+  clearAuthSession();
+  elements.logout.classList.add("is-hidden");
+  elements.form.reset();
+  mode = "login";
+  render();
+  setMessage(authMessages[language].logoutSuccess);
 });
 
 render();
+
+if (getStoredToken()) {
+  getCurrentStudent()
+    .then(() => {
+      elements.logout.classList.remove("is-hidden");
+      setMessage(authMessages[language].loginSuccess);
+    })
+    .catch((error) => {
+      if (error.status === 401) {
+        clearAuthSession();
+        setMessage(authMessages[language].sessionExpired, true);
+      } else {
+        setMessage(formatAuthError(error), true);
+      }
+    });
+}

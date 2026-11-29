@@ -29,7 +29,7 @@ export default function DashboardPage() {
           </Link>
           <div className="flex items-center gap-3">
             <span className="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700">
-              Demo session
+              Student account
             </span>
             <button
               className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
@@ -49,8 +49,7 @@ export default function DashboardPage() {
             Welcome, {user.name}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-            You’re signed in with temporary demo authentication as {user.email}. This session is held
-            in memory only; no password is stored or sent to a server.
+            You’re signed in to your EduMitra student account as {user.email}.
           </p>
         </section>
 

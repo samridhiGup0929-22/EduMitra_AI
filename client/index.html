@@ -15,7 +15,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <script src="api-config.js"></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body>
     <main class="page-shell">
@@ -160,12 +161,14 @@
             </div>
 
             <button class="submit-button" id="submit-button" type="submit">
+              <span class="loading-spinner is-hidden" id="submit-spinner" aria-hidden="true"></span>
               <span id="submit-label">Log in</span>
               <span class="button-arrow" aria-hidden="true">→</span>
             </button>
             <button class="text-button back-login is-hidden" id="back-login" type="button">Back to log in</button>
             <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-            <p class="demo-note" id="demo-note">This preview is a frontend demo; account sign-in is not connected yet.</p>
+            <button class="text-button is-hidden" id="logout-button" type="button">Log out</button>
+            <p class="demo-note" id="demo-note">Sign in or create your student account to continue.</p>
           </form>
 
           <div class="form-bottom">
