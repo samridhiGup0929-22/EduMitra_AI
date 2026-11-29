@@ -194,11 +194,14 @@ h2 { margin-bottom: 7px; color: var(--ink); font: 700 30px "Manrope", sans-serif
 .inline-link { color: var(--accent); font-weight: 600; text-decoration: none; }
 
 .submit-button { display: flex; width: 100%; height: 46px; align-items: center; justify-content: center; gap: 9px; margin-top: 22px; border: 0; border-radius: 8px; color: var(--accent-contrast); background: var(--accent); box-shadow: 0 5px 12px rgba(20, 39, 72, .18); font-size: 12px; font-weight: 700; transition: background .2s, transform .2s; }
+.submit-button:disabled { cursor: wait; opacity: .8; }
 .submit-button:hover { filter: brightness(.92); transform: translateY(-1px); }
 .submit-button:focus-visible, .mode-button:focus-visible, .text-button:focus-visible, .password-toggle:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .button-arrow { font-size: 16px; font-weight: 400; }
+.loading-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: auth-spinner .7s linear infinite; }
+@keyframes auth-spinner { to { transform: rotate(360deg); } }
 .back-login { display: block; margin: 13px auto 0; }
-.form-message { min-height: 0; margin: 0; color: var(--accent); font-size: 11px; line-height: 1.5; }
+.form-message { min-height: 0; margin: 0; color: var(--accent); font-size: 11px; line-height: 1.5; white-space: pre-line; }
 .form-message:not(:empty) { margin-top: 12px; }
 .form-message.is-error { color: #b34343; }
 .demo-note { margin: 12px 0 0; color: var(--muted); font-size: 9px; text-align: center; line-height: 1.5; }

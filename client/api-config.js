@@ -1,0 +1,1 @@
+window.EDUMITRA_API_BASE_URL = window.EDUMITRA_API_BASE_URL || "/api";

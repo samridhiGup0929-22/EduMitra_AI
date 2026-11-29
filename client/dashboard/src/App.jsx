@@ -22,8 +22,16 @@ function LoginRoute() {
 }
 
 function AppRoutes() {
-  const { user } = useAuth();
+  const { user, isRestoring } = useAuth();
   const homePath = user ? "/dashboard" : "/login";
+
+  if (isRestoring) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-950 text-sm text-slate-200">
+        Checking your EduMitra session…
+      </main>
+    );
+  }
 
   return (
     <Routes>
