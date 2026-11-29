@@ -153,9 +153,11 @@ function render() {
   document.querySelector(".language-picker .visually-hidden").textContent = copy.language;
   document.querySelector("#password-toggle").setAttribute("aria-label", copy.showPassword);
   document.querySelector("#password-toggle").title = copy.showPassword;
+  const themeLabel = theme === "dark" ? copy.darkMode : copy.lightMode;
   const themeAction = theme === "dark" ? copy.lightMode : copy.darkMode;
-  document.querySelector("#theme-label").textContent = themeAction;
+  document.querySelector("#theme-label").textContent = themeLabel;
   document.querySelector("#theme-toggle").setAttribute("aria-label", themeAction);
+  document.querySelector("#theme-toggle").title = themeAction;
   elements.email.autocomplete = "email";
   elements.email.type = "email";
   clearMessage();
