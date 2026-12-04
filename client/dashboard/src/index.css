@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -13,9 +14,53 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
+  background: #f8fafc;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+html[data-font-size="small"] { font-size: 14px; }
+html[data-font-size="medium"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 18px; }
+
+html[data-density="compact"] .density-gap { gap: 0.65rem; }
+html[data-density="compact"] .p-5 { padding: 1rem; }
+html[data-density="compact"] .p-4 { padding: 0.75rem; }
+html[data-density="compact"] .gap-6 { gap: 1rem; }
+
+.page-enter {
+  animation: page-enter 180ms ease-out both;
+}
+
+@keyframes page-enter {
+  from { opacity: 0.5; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html[data-accent="blue"] .bg-indigo-600 { background-color: #2563eb; }
+  html[data-accent="teal"] .bg-indigo-600 { background-color: #0f766e; }
+  html[data-accent="rose"] .bg-indigo-600 { background-color: #e11d48; }
+  html[data-accent="blue"] .hover\:bg-indigo-700:hover { background-color: #1d4ed8; }
+  html[data-accent="teal"] .hover\:bg-indigo-700:hover { background-color: #115e59; }
+  html[data-accent="rose"] .hover\:bg-indigo-700:hover { background-color: #be123c; }
+  html[data-accent="blue"] .text-indigo-600,
+  html[data-accent="blue"] .text-indigo-700 { color: #1d4ed8; }
+  html[data-accent="teal"] .text-indigo-600,
+  html[data-accent="teal"] .text-indigo-700 { color: #0f766e; }
+  html[data-accent="rose"] .text-indigo-600,
+  html[data-accent="rose"] .text-indigo-700 { color: #be123c; }
+  html[data-accent="blue"] .bg-indigo-50 { background-color: #eff6ff; }
+  html[data-accent="teal"] .bg-indigo-50 { background-color: #f0fdfa; }
+  html[data-accent="rose"] .bg-indigo-50 { background-color: #fff1f2; }
 }

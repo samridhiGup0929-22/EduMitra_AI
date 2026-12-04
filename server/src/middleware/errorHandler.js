@@ -1,7 +1,17 @@
 import { validationResult } from "express-validator";
+import { isDatabaseUnavailableError } from "../config/db.js";
 
 export class ApiError extends Error {
   constructor(status, message, details) {
+    if (typeof status === "string") {
+      const options = message || {};
+      super(status);
+      this.status = options.status || 500;
+      this.code = options.code;
+      this.details = options.details;
+      return;
+    }
+
     super(message);
     this.status = status;
     this.details = details;
@@ -39,7 +49,21 @@ export function errorHandler(error, req, res, next) {
     return res.status(400).json({ error: "Request body must contain valid JSON." });
   }
 
-  const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 500
+  if (error.name === "MulterError") {
+    const status = error.code === "LIMIT_FILE_SIZE" ? 413 : 400;
+    return res.status(status).json({
+      error: status === 413 ? "Uploaded file exceeds the configured size limit." : "Invalid file upload."
+    });
+  }
+
+  if (isDatabaseUnavailableError(error)) {
+    return res.status(503).json({
+      error: "Database is temporarily unavailable.",
+      code: "database_unavailable"
+    });
+  }
+
+  const status = Number.isInteger(error.status) && error.status >= 400 && error.status < 600
     ? error.status
     : 500;
 
@@ -50,6 +74,7 @@ export function errorHandler(error, req, res, next) {
   const response = {
     error: status === 500 ? "Internal server error." : error.message
   };
+  if (error.code) response.code = error.code;
   if (status === 400 && error.details) {
     response.details = error.details;
   }

@@ -1,4 +1,4 @@
-from app.core.config import Settings, get_settings
+from app.core.config import Settings, get_settings, is_configured_value
 from app.core.errors import AIServiceError
 from app.services.llm.base import LLMProvider
 from app.services.llm.providers.openai_compatible import OpenAICompatibleProvider
@@ -12,7 +12,10 @@ def get_llm_provider() -> LLMProvider:
             status_code=503,
             code="provider_unavailable",
         )
-    if settings.llm_api_key is None or not settings.llm_api_key.get_secret_value().strip():
+    if (
+        not is_configured_value(settings.llm_api_key)
+        or not is_configured_value(settings.llm_model)
+    ):
         raise AIServiceError(
             "LLM_API_KEY is not configured.",
             status_code=503,

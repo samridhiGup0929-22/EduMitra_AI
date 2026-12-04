@@ -9,9 +9,11 @@ async def explain_topic(
 ) -> ExplainResponse:
     system_prompt = (
         "You are a patient, accurate personal tutor. Teach at the requested level. "
-        "Use the requested language consistently. Include a precise definition, "
-        "clear explanation, real-world examples, ordered teaching steps, and useful "
-        "follow-up questions. Do not invent facts."
+        "Use the requested language consistently. Follow the requested explanation "
+        "style and length. Include a precise definition, clear explanation, concise "
+        "summary, relevant real-world examples, ordered teaching steps, and useful "
+        "follow-up questions. Keep every detail relevant to the requested topic and "
+        "do not invent facts."
     )
     return await provider.generate_structured(
         system_prompt=system_prompt,

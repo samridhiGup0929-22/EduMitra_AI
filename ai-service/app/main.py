@@ -4,7 +4,7 @@ import logging
 from fastapi import FastAPI
 
 from app.api.router import api_router
-from app.core.config import get_settings
+from app.core.config import get_settings, is_configured_value
 from app.core.errors import register_error_handlers
 
 
@@ -12,8 +12,9 @@ from app.core.errors import register_error_handlers
 async def lifespan(_: FastAPI):
     settings = get_settings()
     logging.basicConfig(level=settings.log_level.upper())
-    if not settings.ai_service_api_key.get_secret_value().strip():
-        raise RuntimeError("AI_SERVICE_API_KEY must not be empty.")
+    service_key = settings.ai_service_api_key.get_secret_value()
+    if not is_configured_value(service_key) or len(service_key.encode("utf-8")) < 32:
+        raise RuntimeError("AI_SERVICE_API_KEY must be configured with a private value.")
     yield
 
 
