@@ -15,6 +15,7 @@ class EvaluationRequest(RequestModel):
 class EvaluationResponse(RequestModel):
     score: int = Field(ge=0, le=100)
     feedback: str = Field(min_length=1)
+    improved_answer: str = Field(min_length=1)
     strengths: list[str] = Field(default_factory=list, max_length=10)
     misconceptions: list[str] = Field(default_factory=list, max_length=10)
     weak_topics: list[str] = Field(default_factory=list, max_length=10)

@@ -186,6 +186,7 @@ h2 { margin-bottom: 7px; color: var(--ink); font: 700 30px "Manrope", sans-serif
 .password-toggle svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .field-hint { display: block; margin-top: 6px; color: #84918e; font-size: 10px; }
 .checkbox-label { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 10px; line-height: 1.6; cursor: pointer; }
+.field-group > label.checkbox-label { display: flex; margin-bottom: 0; }
 .checkbox-label input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .custom-checkbox { position: relative; flex: 0 0 15px; width: 15px; height: 15px; margin-top: 1px; border: 1px solid var(--line); border-radius: 4px; background: var(--field-surface); }
 .checkbox-label input:checked + .custom-checkbox { border-color: var(--accent); background: var(--accent); }

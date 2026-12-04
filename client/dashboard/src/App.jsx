@@ -1,20 +1,22 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import ProtectedRoute from "./auth/ProtectedRoute.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
-import FeaturePreviewPage from "./pages/FeaturePreviewPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 
-const upcomingSections = [
-  { path: "subjects", title: "My Subjects", description: "Your courses, topics, and learning progress." },
-  { path: "ai-tutor", title: "AI Personal Tutor", description: "A focused study chat for your selected subject." },
-  { path: "doubt-solver", title: "AI Doubt Solver", description: "Work through questions and document-based doubts." },
-  { path: "quiz", title: "Quiz Center", description: "Practice with topic-based quizzes and timed questions." },
-  { path: "quiz-analysis", title: "Quiz Analysis", description: "Review your results and identify topics to revisit." },
-  { path: "analytics", title: "Study Analytics", description: "Track your study time, habits, and progress." },
-  { path: "profile", title: "Profile", description: "Your student profile and learning preferences." },
-  { path: "settings", title: "Settings", description: "Manage your learning experience." }
-];
+const DashboardLayout = lazy(() => import("./components/DashboardLayout.jsx"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
+const AITutorPage = lazy(() => import("./pages/AITutorPage.jsx"));
+const VoiceTutorPage = lazy(() => import("./pages/VoiceTutorPage.jsx"));
+const StudioPage = lazy(() => import("./pages/StudioPage.jsx"));
+const LearningPage = lazy(() => import("./pages/LearningPage.jsx"));
+const NotesPage = lazy(() => import("./pages/NotesPage.jsx"));
+const QuizPage = lazy(() => import("./pages/QuizPage.jsx"));
+const PlannerPage = lazy(() => import("./pages/PlannerPage.jsx"));
+const TimerPage = lazy(() => import("./pages/TimerPage.jsx"));
+const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage.jsx"));
+const NotificationsPage = lazy(() => import("./pages/NotificationsPage.jsx"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage.jsx"));
 
 function LoginRoute() {
   const { user } = useAuth();
@@ -34,21 +36,33 @@ function AppRoutes() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to={homePath} replace />} />
-      <Route path="/login" element={<LoginRoute />} />
-      <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
-        {upcomingSections.map((section) => (
-          <Route
-            key={section.path}
-            path={`/${section.path}`}
-            element={<FeaturePreviewPage title={section.title} description={section.description} />}
-          />
-        ))}
-      </Route>
-      <Route path="*" element={<Navigate to={homePath} replace />} />
-    </Routes>
+    <Suspense fallback={<main className="flex min-h-[50vh] items-center justify-center text-sm text-slate-500">Loading learning space…</main>}>
+      <Routes>
+        <Route path="/" element={<Navigate to={homePath} replace />} />
+        <Route path="/login" element={<LoginRoute />} />
+        <Route element={<ProtectedRoute />}>
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/ai-tutor" element={<AITutorPage />} />
+            <Route path="/voice-tutor" element={<VoiceTutorPage />} />
+            <Route path="/studio" element={<StudioPage />} />
+            <Route path="/learning" element={<LearningPage />} />
+            <Route path="/notes" element={<NotesPage />} />
+            <Route path="/quiz" element={<QuizPage />} />
+            <Route path="/planner" element={<PlannerPage />} />
+            <Route path="/timer" element={<TimerPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/subjects" element={<Navigate to="/learning" replace />} />
+            <Route path="/doubt-solver" element={<Navigate to="/ai-tutor" replace />} />
+            <Route path="/quiz-analysis" element={<Navigate to="/analytics" replace />} />
+            <Route path="/profile" element={<Navigate to="/settings" replace />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to={homePath} replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 

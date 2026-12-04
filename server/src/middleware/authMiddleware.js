@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
 import User from "../models/User.js";
+import { isDatabaseConnected } from "../config/db.js";
 import { ApiError } from "./errorHandler.js";
 
 const TOKEN_ISSUER = "edumitra-api";
@@ -32,6 +33,13 @@ export async function authenticateToken(req, res, next) {
       !mongoose.isValidObjectId(claims.sub)
     ) {
       throw new ApiError(401, "Invalid or expired token.");
+    }
+
+    if (!isDatabaseConnected()) {
+      throw new ApiError("Database is temporarily unavailable.", {
+        status: 503,
+        code: "database_unavailable"
+      });
     }
 
     const user = await User.findById(claims.sub).select("_id name email role");
