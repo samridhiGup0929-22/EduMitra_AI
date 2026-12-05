@@ -25,6 +25,7 @@ Set the following values in `.env`:
 | Variable | Required | Description |
 | --- | --- | --- |
 | `PORT` | No | API port; defaults to `5000` |
+| `CLIENT_ORIGIN` | For browser clients | Comma-separated exact frontend origins, such as `https://app.example.com,https://preview.example.com`; do not include paths or use `*` |
 | `MONGODB_URI` | Yes | MongoDB connection string |
 | `JWT_SECRET` | Yes | Random secret of at least 32 UTF-8 bytes |
 | `JWT_EXPIRES_IN` | No | JWT lifetime; defaults to `1h` |
@@ -47,6 +48,12 @@ Set the following values in `.env`:
 | `S3_BUCKET` | For S3 | Private bucket used for generated media |
 | `S3_REGION` | For S3 | Bucket region; defaults to `us-east-1` |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | For S3 | Optional pair; omit both when the deployment provides an AWS credential role |
+
+Browser requests are allowed only from the HTTP(S) origins listed in
+`CLIENT_ORIGIN`. Requests without an `Origin` header remain usable for
+server-to-server clients; unlisted browser origins receive no CORS permission.
+The API allows `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, and `OPTIONS`, with
+`Content-Type` and `Authorization` headers.
 
 Generate secrets rather than using example values. In PowerShell:
 
