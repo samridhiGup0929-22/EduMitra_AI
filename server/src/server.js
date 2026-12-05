@@ -7,11 +7,6 @@ import { startStudioWorker } from "./services/studioWorker.js";
 const initialDatabaseRetryMs = 1500;
 const maxDatabaseRetryMs = 30_000;
 
-const express = require("express");
-const cors = require("cors");
-
-const app = express();
-app.use(cors());
 
 function validateEnvironment() {
   const requiredVariables = ["MONGODB_URI", "JWT_SECRET"];

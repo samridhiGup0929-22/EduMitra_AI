@@ -1,6 +1,8 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+
 import authRoutes from "./routes/authRoutes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import preferencesRoutes from "./routes/preferencesRoutes.js";
@@ -16,31 +18,10 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import analyticsRoutes from "./routes/analyticsRoutes.js";
 import voiceRoutes from "./routes/voiceRoutes.js";
 import studioRoutes from "./routes/studioRoutes.js";
+
 import { isDatabaseConnected } from "./config/db.js";
 
 const app = express();
-
-
-const allowedOrigins = [
-  "https://edumitraai-sage.vercel.app",
-  "https://edumitra-n1psaq5cd-samridhi6.vercel.app",
-  "http://localhost:5173"
-];
-
-app.use(cors({
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS: " + origin));
-    }
-  },
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
-
-app.use(express.json());
-
 
 function getAllowedClientOrigins() {
   return new Set(
@@ -50,15 +31,10 @@ function getAllowedClientOrigins() {
       .filter(Boolean)
       .map((origin) => {
         if (origin === "*") {
-          throw new Error("CLIENT_ORIGIN must contain explicit frontend origins, not a wildcard.");
+          throw new Error("Wildcard origins are not allowed.");
         }
 
-        let parsedOrigin;
-        try {
-          parsedOrigin = new URL(origin);
-        } catch {
-          throw new Error("CLIENT_ORIGIN must contain valid HTTP or HTTPS origins.");
-        }
+        const parsedOrigin = new URL(origin);
 
         if (
           !["http:", "https:"].includes(parsedOrigin.protocol) ||
@@ -68,32 +44,37 @@ function getAllowedClientOrigins() {
           parsedOrigin.search ||
           parsedOrigin.hash
         ) {
-          throw new Error("CLIENT_ORIGIN must contain origins only, without paths or credentials.");
+          throw new Error("CLIENT_ORIGIN must contain valid origins only.");
         }
+
         return parsedOrigin.origin;
       })
   );
 }
 
 const allowedClientOrigins = getAllowedClientOrigins();
+
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedClientOrigins.has(origin)) {
-      callback(null, true);
-      return;
+      return callback(null, true);
     }
-    callback(null, false);
+
+    return callback(new Error("Not allowed by CORS: " + origin));
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   optionsSuccessStatus: 204
 };
 
+// Middleware
 app.disable("x-powered-by");
-app.use(helmet());
+
 app.use(cors(corsOptions));
+app.use(helmet());
 app.use(express.json({ limit: "1mb" }));
 
+// Health check
 app.get("/api/health", (req, res) => {
   const databaseConnected = isDatabaseConnected();
 
@@ -103,6 +84,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+// Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/preferences", preferencesRoutes);
@@ -117,6 +99,8 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/voice", voiceRoutes);
 app.use("/api/studio/projects", studioRoutes);
+
+// Error handling
 app.use(notFoundHandler);
 app.use(errorHandler);
 
