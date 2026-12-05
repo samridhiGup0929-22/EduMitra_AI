@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 const previousClientOrigin = process.env.CLIENT_ORIGIN;
-process.env.CLIENT_ORIGIN = "https://edumitra.example.com, https://preview.edumitra.example.com";
+process.env.CLIENT_ORIGIN = "https://edumitraai-sage.vercel.app, https://edumitraai-preview.vercel.app";
 const { default: app } = await import("../src/app.js");
 if (previousClientOrigin === undefined) delete process.env.CLIENT_ORIGIN;
 else process.env.CLIENT_ORIGIN = previousClientOrigin;
@@ -20,8 +20,8 @@ test("CORS reflects explicitly allowed production and preview origins only", asy
   const baseUrl = await startServer(t);
 
   for (const origin of [
-    "https://edumitra.example.com",
-    "https://preview.edumitra.example.com"
+    "https://edumitraai-sage.vercel.app",
+    "https://edumitraai-preview.vercel.app"
   ]) {
     const response = await fetch(`${baseUrl}/api/health`, {
       headers: { Origin: origin }
@@ -41,14 +41,14 @@ test("CORS handles allowed OPTIONS preflight with the configured methods and hea
   const response = await fetch(`${baseUrl}/api/auth/login`, {
     method: "OPTIONS",
     headers: {
-      Origin: "https://edumitra.example.com",
+      Origin: "https://edumitraai-sage.vercel.app",
       "Access-Control-Request-Method": "POST",
       "Access-Control-Request-Headers": "authorization,content-type"
     }
   });
 
   assert.equal(response.status, 204);
-  assert.equal(response.headers.get("access-control-allow-origin"), "https://edumitra.example.com");
+  assert.equal(response.headers.get("access-control-allow-origin"), "https://edumitraai-sage.vercel.app");
   assert.deepEqual(
     response.headers.get("access-control-allow-methods").split(",").map((method) => method.trim()),
     ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
