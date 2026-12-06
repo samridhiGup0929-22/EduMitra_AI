@@ -12,7 +12,7 @@ from app.services.llm.base import LLMProvider, ResponseModel
 logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 3
-BASE_RETRY_DELAY_SECONDS = 0.5
+MAX_RETRY_DELAY_SECONDS = 2.0
 MAX_RETRY_DELAY_SECONDS = 2.0
 RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
 
